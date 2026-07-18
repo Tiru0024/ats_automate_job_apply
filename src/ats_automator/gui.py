@@ -21,6 +21,15 @@ from tkinter import filedialog, messagebox, ttk
 from .ats_checker import check_ats
 from .resume_tailor import tailor_until_pass
 from .cover_letter import generate_cover_letter
+from .file_loader import load_text
+
+FILE_TYPES = [
+    ("Resume/JD files", "*.txt *.pdf *.docx"),
+    ("Text files", "*.txt"),
+    ("PDF files", "*.pdf"),
+    ("Word documents", "*.docx"),
+    ("All files", "*.*"),
+]
 
 APP_TITLE = "ATS Job Application Automator"
 DEFAULT_THRESHOLD = 70
@@ -140,16 +149,28 @@ class ATSApp(tk.Tk):
     # -------------------------------------------------------------- actions
 
     def load_resume_file(self) -> None:
-        path = filedialog.askopenfilename(title="Select resume (.txt)", filetypes=[("Text files", "*.txt"), ("All files", "*.*")])
-        if path:
-            self.resume_text.delete("1.0", "end")
-            self.resume_text.insert("1.0", Path(path).read_text(encoding="utf-8"))
+        path = filedialog.askopenfilename(title="Select resume (.txt, .pdf, .docx)", filetypes=FILE_TYPES)
+        if not path:
+            return
+        try:
+            content = load_text(path)
+        except Exception as exc:
+            messagebox.showerror(APP_TITLE, str(exc))
+            return
+        self.resume_text.delete("1.0", "end")
+        self.resume_text.insert("1.0", content)
 
     def load_jd_file(self) -> None:
-        path = filedialog.askopenfilename(title="Select job description (.txt)", filetypes=[("Text files", "*.txt"), ("All files", "*.*")])
-        if path:
-            self.jd_text.delete("1.0", "end")
-            self.jd_text.insert("1.0", Path(path).read_text(encoding="utf-8"))
+        path = filedialog.askopenfilename(title="Select job description (.txt, .pdf, .docx)", filetypes=FILE_TYPES)
+        if not path:
+            return
+        try:
+            content = load_text(path)
+        except Exception as exc:
+            messagebox.showerror(APP_TITLE, str(exc))
+            return
+        self.jd_text.delete("1.0", "end")
+        self.jd_text.insert("1.0", content)
 
     def run_pipeline(self) -> None:
         resume = self.resume_text.get("1.0", "end").strip()

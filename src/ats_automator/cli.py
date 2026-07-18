@@ -12,14 +12,18 @@ from pathlib import Path
 from .ats_checker import check_ats
 from .resume_tailor import tailor_until_pass
 from .cover_letter import generate_cover_letter
+from .file_loader import load_text
 
 
 def _read_text(path: str) -> str:
-    p = Path(path)
-    if not p.exists():
+    try:
+        return load_text(path)
+    except FileNotFoundError:
         print(f"error: file not found: {path}", file=sys.stderr)
         sys.exit(1)
-    return p.read_text(encoding="utf-8")
+    except (ValueError, ImportError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -29,8 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
                      "it passes an ATS-style keyword score, then generate a "
                      "matching cover letter.",
     )
-    parser.add_argument("--resume", required=True, help="Path to base resume (.txt)")
-    parser.add_argument("--jd", required=True, help="Path to job description (.txt)")
+    parser.add_argument("--resume", required=True, help="Path to base resume (.txt, .docx, or .pdf)")
+    parser.add_argument("--jd", required=True, help="Path to job description (.txt, .docx, or .pdf)")
     parser.add_argument("--candidate-name", required=True, help="Your name")
     parser.add_argument("--company", required=True, help="Target company name")
     parser.add_argument("--role", required=True, help="Target role/job title")
