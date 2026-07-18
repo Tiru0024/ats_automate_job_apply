@@ -1,0 +1,33 @@
+Backend Software Engineer — Platform Team
+
+We're looking for a Backend Software Engineer to join our Platform team.
+You'll design and build scalable APIs, own services in production, and work
+closely with cross-functional partners to ship reliable software.
+
+Responsibilities:
+- Design, build, and maintain RESTful APIs and backend services in Python
+- Write clean, well-tested code and participate in code reviews
+- Work with Django or a comparable web framework to deliver product features
+- Collaborate with product managers and frontend engineers to define
+  requirements and ship end-to-end features
+- Improve system reliability, observability, and performance
+- Contribute to CI/CD pipelines and deployment automation
+- Use AWS (EC2, S3, RDS) for hosting and infrastructure
+- Write and maintain SQL queries and database migrations
+- Participate in on-call rotation and incident response
+
+Requirements:
+- 3+ years of professional software engineering experience
+- Strong proficiency in Python
+- Experience with Django, Flask, or a similar backend framework
+- Solid understanding of REST API design and best practices
+- Experience with relational databases and SQL
+- Familiarity with Git, CI/CD, and Linux environments
+- Experience with cloud infrastructure, ideally AWS
+- Strong communication skills and experience working in an agile team
+- Bachelor's degree in Computer Science or equivalent experience
+
+Nice to have:
+- Experience with Docker and Kubernetes
+- Familiarity with observability tools (Datadog, Prometheus)
+- Prior experience mentoring junior engineers

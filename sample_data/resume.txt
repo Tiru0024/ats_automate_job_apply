@@ -1,0 +1,27 @@
+Jane Doe
+jane.doe@email.com | (555) 123-4567 | linkedin.com/in/janedoe | San Francisco, CA
+
+SUMMARY
+Backend-focused software engineer with 4 years of experience building web
+services and internal tools. Comfortable owning features end to end, from
+design through deployment.
+
+EXPERIENCE
+
+Software Engineer, Northwind Systems (2022 - Present)
+- Built and maintained internal APIs in Python used by three product teams
+- Migrated a legacy PHP billing system to a Django-based service, cutting
+  average response time by 40%
+- Wrote unit tests and set up a CI pipeline with GitHub Actions
+- Collaborated with product managers to scope and estimate new features
+
+Junior Developer, Rivertown Software (2020 - 2022)
+- Fixed bugs and shipped small features in a Ruby on Rails monolith
+- Wrote SQL queries and basic database migrations
+- Participated in code reviews and daily standups
+
+EDUCATION
+B.S. in Computer Science, State University, 2020
+
+SKILLS
+Python, SQL, Django, Git, REST APIs, Linux, basic AWS (S3, EC2)
